@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>野獣先輩のホームページ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>野獣先輩のホームページ</h1>
+        <p class="subtitle">こ↑こ↓</p>
+    </header>
+
+    <main>
+        <section class="profile">
+            <h2>プロフィール</h2>
+            <div class="profile-content">
+                <p>名前: 野獣先輩</p>
+                <p>身長: 170cm</p>
+                <p>体重: 74kg</p>
+                <p>趣味: 水泳</p>
+            </div>
+        </section>
+
+        <section class="quotes">
+            <h2>名言集</h2>
+            <div id="quotes-list" class="quotes-container">
+                <!-- 名言はFirebaseから動的に読み込まれます -->
+            </div>
+            <div class="add-quote">
+                <input type="text" id="new-quote" placeholder="新しい名言を追加">
+                <button onclick="addQuote()">追加</button>
+            </div>
+        </section>
+
+        <section class="visitor-count">
+            <h2>訪問者数</h2>
+            <p class="counter">訪問者数: <span id="visitor-count">0</span>人</p>
+        </section>
+
+        <section class="ikisugi">
+            <h2>イキスギイ！</h2>
+            <button id="ikisugi-btn" onclick="incrementIkisugi()">イキスギイ！</button>
+            <p class="ikisugi-counter">イキスギ数: <span id="ikisugi-count">0</span>回</p>
+        </section>
+
+        <section class="comments">
+            <h2>コメント</h2>
+            <div id="comments-list" class="comments-container">
+                <!-- コメントはFirebaseから動的に読み込まれます -->
+            </div>
+            <div class="add-comment">
+                <input type="text" id="comment-name" placeholder="名前">
+                <textarea id="comment-text" placeholder="コメントを入力"></textarea>
+                <button onclick="addComment()">投稿</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 野獣先輩ファンページ | Powered by イキスギコーポレーション（1919年創立）</p>
+        <p class="company-info">イキスギコーポレーション - Since 1919 - "イキスギィ！な体験をあなたに"</p>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
